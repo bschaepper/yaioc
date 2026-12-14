@@ -36,6 +36,53 @@ describe("Reflection Utils Test", () => {
             expect(names).to.be.eql(["dependencyOne", "dependencyTwo"]);
         });
 
+        [
+            ["arrow function without parentheses", foo => foo],
+            ["async arrow function without parentheses", async foo => foo],
+            ["default value", (foo = 5) => foo],
+            ["default value with call", (foo = Math.max(1, 2)) => foo],
+            ["default value with arrow function", (foo = (a, b) => [a, b]) => foo],
+            ["default value with brackets in string", (foo = "),(") => foo],
+            ["default value with comment marker in string", (foo = "http://example.com") => foo],
+            ["trailing comma", (foo,) => foo],
+            ["comment", (foo /* , bar) */) => foo],
+            ["class accessing this.constructor before its constructor", class {
+                getName() {
+                    return this.constructor.name;
+                }
+
+                constructor(foo) {
+                    this.foo = foo;
+                }
+            }]
+        ].forEach(([description, target]) => {
+
+            it(`should return dependency name for ${description}`, () => {
+                const names = ReflectionUtils.getDependencyNames(target);
+
+                expect(names).to.be.eql(["foo"]);
+            });
+
+        });
+
+        it("should return all names when default values contain commas", () => {
+            const names = ReflectionUtils.getDependencyNames((foo = [1, 2], bar = { a: 1, b: 2 }, baz) => [foo, bar, baz]);
+
+            expect(names).to.be.eql(["foo", "bar", "baz"]);
+        });
+
+        it("should return empty list for class without constructor accessing this.constructor", () => {
+            class WithoutConstructor {
+                getName(suffix) {
+                    return this.constructor.name.concat(suffix);
+                }
+            }
+
+            const names = ReflectionUtils.getDependencyNames(WithoutConstructor);
+
+            expect(names).to.be.eql([]);
+        });
+
     });
 
     describe("isConstructor", () => {
