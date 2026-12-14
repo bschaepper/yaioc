@@ -4,7 +4,8 @@
   "description": "Yet Another IOC-Container for Node.js",
   "main": "yaioc.js",
   "scripts": {
-    "test": "npx mocha"
+    "test": "mocha",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
@@ -25,7 +26,11 @@
   },
   "homepage": "https://github.com/bschaepper/yaioc",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "chai": "^6.2.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "mocha": "^11.7.5"
   },
   "contributors": [

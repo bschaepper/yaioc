@@ -1,6 +1,7 @@
 "use strict";
 
-const STRINGS_AND_COMMENTS = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`|\/\/.*$|\/\*[\s\S]*?\*\//mg;
+const STRINGS_AND_COMMENTS =
+    /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`|\/\/.*$|\/\*[\s\S]*?\*\//mg;
 const ARROW_FUNCTION_WITHOUT_PARENTHESES = /^(?:async\s+)?([\w$]+)\s*=>/;
 const CLASS_CONSTRUCTOR = /(?:^|[\s;{}])constructor\s*\(/;
 const OPENING_BRACKETS = "([{";

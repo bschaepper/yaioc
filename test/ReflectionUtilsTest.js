@@ -66,7 +66,9 @@ describe("Reflection Utils Test", () => {
         });
 
         it("should return all names when default values contain commas", () => {
-            const names = ReflectionUtils.getDependencyNames((foo = [1, 2], bar = { a: 1, b: 2 }, baz) => [foo, bar, baz]);
+            const target = (foo = [1, 2], bar = { a: 1, b: 2 }, baz) => [foo, bar, baz];
+
+            const names = ReflectionUtils.getDependencyNames(target);
 
             expect(names).to.be.eql(["foo", "bar", "baz"]);
         });
