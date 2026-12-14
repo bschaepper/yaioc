@@ -54,6 +54,42 @@ describe("Yaioc Behaviors Tests", () => {
 
     });
 
+    describe("falsy values", () => {
+
+        [0, false, "", null].forEach((value) => {
+
+            it(`should inject ${JSON.stringify(value)} as dependency`, () => {
+                container.register("value", value);
+                container.registerFactory("target", (value) => ({ value }));
+
+                const target = container.get("target");
+
+                expect(target).to.be.eql({ value });
+            });
+
+            it(`should resolve ${JSON.stringify(value)} in wrapped container`, () => {
+                container.register("value", value);
+                const outerContainer = yaioc.container(container);
+
+                const resolved = outerContainer.get("value");
+
+                expect(resolved).to.be.eql(value);
+            });
+
+            it(`should prefer own ${JSON.stringify(value)} over value of wrapped container`, () => {
+                container.register("value", "wrapped");
+                const outerContainer = yaioc.container(container);
+                outerContainer.register("value", value);
+
+                const resolved = outerContainer.get("value");
+
+                expect(resolved).to.be.eql(value);
+            });
+
+        });
+
+    });
+
     describe("cache", () => {
 
         it("should resolve to new instance on every call", () => {

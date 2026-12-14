@@ -28,7 +28,7 @@ class DependencyResolvingAdapter {
     }
 
     checkDependency(dependency, index) {
-        if (!dependency) {
+        if (dependency === undefined) {
             const dependencyName = this.dependencyNames[index];
             throw new Error("Could not satisfy dependency '" + dependencyName + "' required by '" + this.name + "'");
         }

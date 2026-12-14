@@ -9,7 +9,9 @@ class Resolver {
     }
 
     get(name, target) {
-        return this.resolve(name, target) || this.resolveInWrappedResolver(name, target);
+        const resolved = this.resolve(name, target);
+
+        return resolved === undefined ? this.resolveInWrappedResolver(name, target) : resolved;
     }
 
     resolveRegisteredNames() {
@@ -66,7 +68,7 @@ class Resolver {
 
         this.wrappedResolvers.some((resolver) => {
             found = callback(resolver);
-            return found;
+            return found !== undefined;
         });
 
         return found;
