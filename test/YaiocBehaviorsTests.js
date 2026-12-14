@@ -1,5 +1,7 @@
 "use strict";
 
+const path = require("node:path");
+
 const chai = require("chai");
 const expect = chai.expect;
 
@@ -294,6 +296,20 @@ describe("Yaioc Behaviors Tests", () => {
             container.scanComponents(__dirname + "/**/*Mocks.js");
 
             expect(container.lookup("TestMocks")).to.be.an("object");
+        });
+
+        it("should resolve relative patterns from the working directory", () => {
+            const pattern = path.relative(process.cwd(), __dirname) + "/fixtures/first/*.js";
+
+            container.scanComponents(pattern);
+
+            expect(container.get("ScannedComponent")).to.be.eql({ origin: "first" });
+        });
+
+        it("should register components in alphabetical order of their paths", () => {
+            container.scanComponents(__dirname + "/fixtures/*/ScannedComponent.js");
+
+            expect(container.get("ScannedComponent")).to.be.eql({ origin: "second" });
         });
 
         it("should match components and add to container with cache behavior", () => {

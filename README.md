@@ -17,6 +17,8 @@
 
 yaioc is available via npm: `npm install yaioc`
 
+It requires Node.js 22.17 or newer and has no runtime dependencies.
+
 ## Usage
 
 ```javascript
@@ -158,8 +160,9 @@ assert(fooOne === fooTwo);
 ### Component Scan
 
 A convenient way to register many components is the component scan facility.
-Internally this uses the [glob module](https://github.com/isaacs/node-glob), so many wildcard expressions are allowed.
-All matched files will be `require`d and `register`ed.
+Internally this uses [`fs.globSync`](https://nodejs.org/api/fs.html#fsglobsyncpattern-options), so many wildcard expressions are allowed.
+`**` does not descend into symbolic links.
+All matched files will be `require`d and `register`ed in alphabetical order of their paths.
 
 ```javascript
 var container = yaioc.container();

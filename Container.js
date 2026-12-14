@@ -1,6 +1,8 @@
 "use strict";
 
-const glob = require("glob");
+const fs = require("node:fs");
+const path = require("node:path");
+
 const Resolver = require("./Resolver");
 const ReflectionUtils = require("./ReflectionUtils");
 const ValueAdapter = require("./ValueAdapter");
@@ -90,8 +92,11 @@ class Container {
         return new DependencySchema(this.resolver);
     }
 
-    scanComponents(path) {
-        for (const file of glob.sync(path)) {
+    scanComponents(pattern) {
+        // later registrations replace earlier ones of the same name, so the order must not depend on the file system
+        const files = fs.globSync(pattern).map((file) => path.resolve(file)).sort();
+
+        for (const file of files) {
             const component = require(file);
             const name = Container.getComponentName(component, file);
 
@@ -104,9 +109,7 @@ class Container {
             return component.name;
         }
 
-        const name = file.split("/").pop().split(".");
-        name.pop();
-        return name.join(".");
+        return path.parse(file).name;
     }
 }
 
