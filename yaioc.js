@@ -12,6 +12,8 @@ function yaioc() {
     return defaultContainer;
 }
 
+// The type definitions declare a default export
+yaioc.default = yaioc;
 yaioc.Container = Container;
 yaioc.container = (childContainer) => new Container(childContainer);
 

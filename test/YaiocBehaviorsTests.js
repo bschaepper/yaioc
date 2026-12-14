@@ -218,6 +218,12 @@ describe("Yaioc Behaviors Tests", () => {
             expect(container).to.be.instanceof(yaioc.Container);
         });
 
+        it("should provide itself as default export, as declared in the types", () => {
+            const defaultExport = yaioc.default;
+
+            expect(defaultExport).to.be.equal(yaioc);
+        });
+
         it("yaioc() should return always the same Container instance", () => {
             const container1 = yaioc();
             const container2 = yaioc();
