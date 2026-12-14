@@ -90,6 +90,41 @@ describe("Yaioc Behaviors Tests", () => {
 
     });
 
+    describe("circular dependencies", () => {
+
+        it("should throw with a trace of the circular reference", () => {
+            container.registerFactory("entry", (foo) => foo);
+            container.registerFactory("foo", (bar) => bar);
+            container.registerFactory("bar", (foo) => foo);
+
+            const action = () => container.get("entry");
+
+            expect(action).to.throw("circular reference detected: foo -> bar -> foo");
+        });
+
+        it("should resolve normally after a failed resolution", () => {
+            container.registerFactory("foo", (bar) => ({ bar }));
+            expect(() => container.get("foo")).to.throw(/Could not satisfy dependency/);
+            container.register("bar", "bar");
+
+            const foo = container.get("foo");
+
+            expect(foo).to.be.eql({ bar: "bar" });
+        });
+
+        it("should allow a component to be used by several dependents", () => {
+            container.register("shared", "shared");
+            container.registerFactory("left", (shared) => shared);
+            container.registerFactory("right", (shared) => shared);
+            container.registerFactory("top", (left, right) => [left, right]);
+
+            const top = container.get("top");
+
+            expect(top).to.be.eql(["shared", "shared"]);
+        });
+
+    });
+
     describe("cache", () => {
 
         it("should resolve to new instance on every call", () => {
