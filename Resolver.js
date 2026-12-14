@@ -60,7 +60,7 @@ class Resolver {
     }
 
     lookupInWrappedResolver(name) {
-        return this.visitWrappedResolvers((resolver) => resolver.lookup(name));
+        return this.visitWrappedResolvers((resolver) => resolver.lookupDeep(name));
     }
 
     visitWrappedResolvers(callback) {

@@ -47,6 +47,14 @@ describe("Dependency Graph Test", () => {
             expect(graph.dependencies.map(({ name }) => name)).to.be.eql(["foo"]);
         });
 
+        it("should find components in deeply wrapped containers", () => {
+            const outerContainer = yaioc.container(yaioc.container(container));
+
+            const graph = outerContainer.getDependencyGraph("targetFunction");
+
+            expect(graph.dependencies.length).to.be.eql(2);
+        });
+
         it("should draw dependency graph", () => {
             container.register(TargetFunction);
             container.register("dependencyOne", {});

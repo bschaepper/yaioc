@@ -52,5 +52,13 @@ digraph yaiocDeps {
             expect(parentContainer.getDependencySchema().getDependencyDotFile()).to.be.eql(expectedResult);
 
         });
+
+        it("returns schema of deeply wrapped containers", () => {
+            const outerContainer = yaioc.container(yaioc.container(container));
+
+            const dotFile = outerContainer.getDependencySchema().getDependencyDotFile();
+
+            expect(dotFile).to.be.eql(expectedResult);
+        });
     });
 });
