@@ -137,6 +137,32 @@ describe("Yaioc Behaviors Tests", () => {
             expect(instanceA === instanceB).to.be.eql(true);
         });
 
+        [0, false, "", null, undefined].forEach((value) => {
+
+            it(`should call factory only once when it returns ${JSON.stringify(value)}`, () => {
+                let callCount = 0;
+                container.cache().registerFactory("target", () => {
+                    callCount += 1;
+                    return value;
+                });
+
+                container.get("target");
+                container.get("target");
+
+                expect(callCount).to.be.eql(1);
+            });
+
+        });
+
+        it("should pass target name to cached adaptor", () => {
+            container.cache().registerAdaptor("foo", (container, target) => ({ target }));
+            container.registerFactory("needsFoo", (foo) => foo);
+
+            const foo = container.get("needsFoo");
+
+            expect(foo).to.be.eql({ target: "needsFoo" });
+        });
+
         it("returns same instance type after cache()", () => {
             class ExtendedContainer extends yaioc.Container {}
 

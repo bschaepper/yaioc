@@ -9,9 +9,15 @@ function Cache(container) {
         }
 
         let cached;
+        let isCached = false;
         return container.registerAdaptor(name, {
-            getComponentInstance: (container) => {
-                cached = cached || adaptor.getComponentInstance(container);
+            dependencyNames: adaptor.dependencyNames,
+            getComponentInstance: (container, target) => {
+                if (!isCached) {
+                    cached = adaptor.getComponentInstance(container, target);
+                    isCached = true;
+                }
+
                 return cached;
             }
         });

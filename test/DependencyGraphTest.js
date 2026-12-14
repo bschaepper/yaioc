@@ -39,6 +39,14 @@ describe("Dependency Graph Test", () => {
             expect(graph.dependencies[1].name).to.be.eql("dependencyTwo");
         });
 
+        it("should contain dependencies of cached components", () => {
+            container.cache().registerFactory("cached", (foo) => foo);
+
+            const graph = container.getDependencyGraph("cached");
+
+            expect(graph.dependencies.map(({ name }) => name)).to.be.eql(["foo"]);
+        });
+
         it("should draw dependency graph", () => {
             container.register(TargetFunction);
             container.register("dependencyOne", {});
